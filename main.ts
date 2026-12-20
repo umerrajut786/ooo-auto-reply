@@ -50,6 +50,16 @@ if (entry.includes('\n')) {
 if (entry.length > cap) {
   throw new Error(`Entry is ${entry.length} characters, over the ${cap} cap`);
 }
+// Revision after running the entry: guard the two formatting
+// faults a mail client would actually show a sender — doubled
+// spaces from an edit, and a missing final full stop that makes
+// the away message look accidentally truncated.
+if (entry.includes('  ')) {
+  throw new Error('Entry must not contain doubled spaces');
+}
+if (!entry.endsWith('.')) {
+  throw new Error('Entry must end with a full stop');
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outputDir, { recursive: true });
